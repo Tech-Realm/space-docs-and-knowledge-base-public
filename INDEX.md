@@ -5,17 +5,17 @@ Space `docs-and-knowledge-base-public` · category enterprise · visibility publ
 
 ## enterprise
 
-### docs-link-check 1.0.0
+### docs-and-knowledge-base-toolkit 1.0.0
 
-Catch broken links, missing anchors, untitled and orphan pages in a markdown docs folder
+2 small docs & knowledge base tools in one pack, each with its own spec, fixture and check: docs-link-check, kb-articles.
 
-Goal: Catch broken links, missing anchors, untitled and orphan pages in a markdown docs folder.
+Goal: Pick the tool for the job, read its own spec, run it from its folder.
 
-- path: `docs-link-check/`
+- path: `docs-and-knowledge-base-toolkit/`
 - keys: none
-- tools: python3
-- tested with: claude-opus-4
-- checks: L2 test-verified · 2/2 via stdlib · reliability 8/8
+- tools: docker, python3
+- tested with: claude-fable-5-2
+- checks: L1 executed · 4/4 via local · reliability 1/1
 
 ### docusaurus-docs-site 1.0.0
 
@@ -27,17 +27,5 @@ Goal: Build a Docusaurus docs site from markdown (static output we can host on C
 - keys: none
 - tools: node, npm, npx
 - tested with: claude-opus-4
-- checks: L2 test-verified · 3/3 via node-local · reliability 8/8
-
-### kb-articles 1.0.0
-
-Publish help-centre articles through draft and review, search them and export
-
-Goal: Publish help-centre articles through draft and review, search them and export. Our reference flow (`code/refflow.py`, stdlib sqlite) proves the records, allowed moves, numbers and export; the same rules carry over to the self-hosted app.
-
-- path: `kb-articles/`
-- keys: none
-- tools: python3, docker
-- tested with: claude-opus-4
-- checks: L2 test-verified · 2/2 via stdlib-reference · reliability 8/8
+- checks: L2 test-verified · 3/3 via node-local · reliability 9/9
 <!-- lp:generated:end -->

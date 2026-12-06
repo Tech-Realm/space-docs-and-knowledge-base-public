@@ -9,9 +9,8 @@
 
 | Pack | Version | Summary | Keys (env names) | Checks |
 |---|---|---|---|---|
-| [docs-link-check](docs-link-check/) | 1.0.0 | Catch broken links, missing anchors, untitled and orphan pages in a markdown docs folder | - | L2 test-verified · 2/2 via stdlib · reliability 8/8 |
-| [docusaurus-docs-site](docusaurus-docs-site/) | 1.0.0 | Build a Docusaurus docs site from markdown (static output we can host on Cloudflare Pages) | - | L2 test-verified · 3/3 via node-local · reliability 8/8 |
-| [kb-articles](kb-articles/) | 1.0.0 | Publish help-centre articles through draft and review, search them and export | - | L2 test-verified · 2/2 via stdlib-reference · reliability 8/8 |
+| [docs-and-knowledge-base-toolkit](docs-and-knowledge-base-toolkit/) | 1.0.0 | 2 small docs & knowledge base tools in one pack, each with its own spec, fixture and check: docs-link-check, kb-articles. | - | L1 executed · 4/4 via local · reliability 1/1 |
+| [docusaurus-docs-site](docusaurus-docs-site/) | 1.0.0 | Build a Docusaurus docs site from markdown (static output we can host on Cloudflare Pages) | - | L2 test-verified · 3/3 via node-local · reliability 9/9 |
 
 Keys this space uses (names only; values stay in each user's vault): none
 
