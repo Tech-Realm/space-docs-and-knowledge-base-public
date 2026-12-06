@@ -1,0 +1,6 @@
+checks:
+  - {"name": "config-loads", "run": "node -e \"const c=require('./code/site/docusaurus.config.js'); if(!c.title||!c.presets) process.exit(1); console.log('CONFIG OK', c.title)\"", "expect_stdout": "CONFIG OK"}
+  - {"name": "links", "run": "python3 code/linkcheck.py code/site/docs --root intro.md", "expect_stdout": "LINKS OK"}
+  - {"name": "build", "run": "rm -rf out/site && mkdir -p out && cp -R code/site out/site && cd out/site && npm install --no-audit --no-fund --loglevel=error >/dev/null && npx docusaurus build >/dev/null && test -f build/index.html && test -f build/docs/intro/index.html && echo BUILD OK", "expect_stdout": "BUILD OK", "timeout": 900, "network": true}
+rubric:
+  - "The outcome works for a real user: Build a Docusaurus docs site from markdown (static output we can host on Cloudflare Pages)"

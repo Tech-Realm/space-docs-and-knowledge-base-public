@@ -1,0 +1,28 @@
+name: "docusaurus-docs-site"
+version: "1.0.0"
+category: "enterprise"
+summary: "Build a Docusaurus docs site from markdown (static output we can host on Cloudflare Pages)"
+needs: {"env": [], "tools": ["node", "npm", "npx"]}
+tested_with: ["claude-opus-4"]
+license: "MIT"
+rights: "Our own spec, glue code and synthetic fixtures (TechRealm), MIT; upstream projects are referenced by repo + pinned version, not copied"
+status: "tested"
+public_candidate: true
+level: L2
+outcome_id: "docs-site"
+outcome: "Build a Docusaurus docs site from markdown (static output we can host on Cloudflare Pages)"
+inputs: "see spec/SPEC.md Steps; fixtures in outcome/fixtures"
+tools: "node, npm, npx"
+compute: own
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+verifies: "config-loads; links; build"
+evidence: "outcome/results.json (run r_d9b4dae950, route node-local, 2026-12-04; 3 checks passed)"
+reliability: "1/1"
+cost: "measured: ~133.58s local compute per run, API $0 (free route node-local)"
+compatibility: "macOS 15 + Python 3.9+ (author machine); Linux expected, untested"
+routes:
+  - {"id": "node-local", "cost": "free", "run": "cd code/site && npm install && npx docusaurus build", "needs": {"tools": ["node", "npm"]}, "note": "static output in build/"}
+  - {"id": "cloudflare-pages", "cost": "free", "needs": {"tools": ["npx"]}, "note": "deploy build/ with `npx wrangler pages deploy build` (cloudflare/pages-deploy pack)"}
+paid_required: false
+own_route: node-local
+authored_by: agent:content

@@ -1,0 +1,9 @@
+id: docs-and-knowledge-base-public
+title: "Docs & knowledge base (public packs)"
+category: enterprise
+category_title: "Enterprise & templates"
+visibility: public-approved
+owner: waleed
+description: "Public packs from the docs-and-knowledge-base space: 3 complete public packs."
+license: MIT
+env: []

@@ -1,0 +1,55 @@
+{
+ "id_prefix": "KB",
+ "state_field": "status",
+ "unique": [
+  "slug"
+ ],
+ "fields": {
+  "title": {
+   "required": true
+  },
+  "slug": {
+   "required": true
+  },
+  "category": {
+   "enum": [
+    "getting-started",
+    "billing",
+    "how-to",
+    "troubleshooting"
+   ],
+   "required": true
+  },
+  "body": {
+   "required": true
+  },
+  "status": {
+   "enum": [
+    "draft",
+    "review",
+    "published",
+    "archived"
+   ],
+   "default": "draft"
+  },
+  "updated_at": {
+   "type": "datetime"
+  }
+ },
+ "transitions": {
+  "draft": [
+   "review"
+  ],
+  "review": [
+   "published",
+   "draft"
+  ],
+  "published": [
+   "archived",
+   "draft"
+  ],
+  "archived": [
+   "draft"
+  ]
+ }
+}

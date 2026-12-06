@@ -1,0 +1,5 @@
+checks:
+  - {"name": "good-docs-pass", "run": "python3 code/linkcheck.py outcome/fixtures/good", "expect_stdout": "LINKS OK"}
+  - {"name": "bad-docs-fail", "run": "python3 code/linkcheck.py outcome/fixtures/bad", "expect_exit": 1, "expect_regex": "broken link .*missing\\.md"}
+rubric:
+  - "The outcome works for a real user: Catch broken links, missing anchors, untitled and orphan pages in a markdown docs folder"

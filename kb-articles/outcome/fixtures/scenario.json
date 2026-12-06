@@ -1,0 +1,107 @@
+{
+ "steps": [
+  {
+   "op": "create",
+   "as": "k1",
+   "record": {
+    "title": "Reset your password",
+    "slug": "reset-password",
+    "category": "how-to",
+    "body": "Open Settings, then Security, then Reset password."
+   }
+  },
+  {
+   "op": "create",
+   "as": "k2",
+   "record": {
+    "title": "Why was my card declined?",
+    "slug": "card-declined",
+    "category": "billing",
+    "body": "Banks decline online payments for a few common reasons."
+   }
+  },
+  {
+   "op": "create",
+   "as": "k3",
+   "record": {
+    "title": "Install the app",
+    "slug": "install-app",
+    "category": "getting-started",
+    "body": "Download from the store and sign in with your phone number."
+   }
+  },
+  {
+   "op": "create",
+   "record": {
+    "title": "Dup",
+    "slug": "card-declined",
+    "category": "billing",
+    "body": "x"
+   },
+   "expect_error": "duplicate"
+  },
+  {
+   "op": "move",
+   "id": "$k1",
+   "to": "published",
+   "expect_error": "not allowed"
+  },
+  {
+   "op": "move",
+   "id": "$k1",
+   "to": "review"
+  },
+  {
+   "op": "move",
+   "id": "$k1",
+   "to": "published",
+   "expect": {
+    "state": "published"
+   }
+  },
+  {
+   "op": "move",
+   "id": "$k2",
+   "to": "review"
+  },
+  {
+   "op": "move",
+   "id": "$k2",
+   "to": "published"
+  },
+  {
+   "op": "metric",
+   "name": "search",
+   "args": {
+    "q": "password",
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   "expect": {
+    "hits": [
+     "$k1"
+    ]
+   }
+  },
+  {
+   "op": "list",
+   "where": {
+    "status": "published"
+   },
+   "expect": {
+    "count": 2
+   }
+  },
+  {
+   "op": "export",
+   "format": "json",
+   "file": "kb.json",
+   "expect": {
+    "rows": 3,
+    "read_back": 3
+   }
+  }
+ ]
+}
